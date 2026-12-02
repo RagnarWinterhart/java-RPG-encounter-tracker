@@ -9,7 +9,7 @@ public class Main {
     /**
      * Entry point for Encounter program
      */
-    void main() {
+    public static void main(String[] args) {
         FlatDarkLaf.setup();
         DatabaseManager.initializeDatabase();
         SwingUtilities.invokeLater(() -> {

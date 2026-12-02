@@ -38,8 +38,18 @@
     </dependencies>
 
     <build>
-        <plugins>
+        <!-- Your Java files are directly inside src/ -->
+        <sourceDirectory>src</sourceDirectory>
 
+        <!-- Copy src/resources/schema.sql to resources/schema.sql in the classpath -->
+        <resources>
+            <resource>
+                <directory>src/resources</directory>
+                <targetPath>resources</targetPath>
+            </resource>
+        </resources>
+
+        <plugins>
             <!-- Compile the project with Java 27 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -47,6 +57,15 @@
                 <version>3.16.0</version>
             </plugin>
 
+            <!-- Run the application's Main class -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>Main</mainClass>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 

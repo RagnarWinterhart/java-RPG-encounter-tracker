@@ -208,7 +208,7 @@ public class CombatantLibraryGUI {
         searchField = new JTextField(30);
 
         // These are the available search categories.
-        // Creature Type is not listed here, but will be implemented as a search param in the future. 
+        // Creature Type is not listed here, but will be implemented as a search param in the future.
         String[] choices = {"Name", "Category"};
         searchByBox = new JComboBox<>(choices);
 
