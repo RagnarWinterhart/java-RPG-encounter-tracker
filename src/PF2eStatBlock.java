@@ -1,3 +1,9 @@
+/**
+ * Stores the Pathfinder 2e statistics for a combatant.
+ *
+ * Groups the combatant's level, perception, saving throws, and speed
+ * into one object so they can be retrieved and updated together.
+ */
 public class PF2eStatBlock {
     private int level;
     private int perception;

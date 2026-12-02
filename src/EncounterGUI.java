@@ -476,6 +476,17 @@ public class EncounterGUI {
         return DialogUtils.dropdown(frame, "Select Target", choices);
     }
 
+    /**
+     * Adds a combatant from the library to the current encounter.
+     *
+     * Creates a separate combatant instance so changes made during the encounter
+     * do not modify the original library combatant.
+     *
+     * If the encounter already contains a combatant with the same name, the new
+     * combatant is given an unused numbered name, such as "Goblin 2" or "Goblin 3".
+     *
+     * @param combatant the library combatant to add to the encounter
+     */
     public void addExistingCombatant(Combatant combatant) {
         String baseName = combatant.getName();
         String encounterName = baseName;

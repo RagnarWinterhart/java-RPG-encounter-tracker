@@ -57,18 +57,19 @@ public class CombatantTile extends JPanel {
         statsPanel.setOpaque(false);
         statsPanel.setLayout(new BoxLayout(statsPanel, BoxLayout.Y_AXIS));
 
-        PF2eStatBlock stats =
-                DatabaseManager.getPF2eStats(combatant.getDatabaseId());
-
-        if (stats != null) {
-            statsPanel.add(new JLabel("Level: " + stats.getLevel()));
-            statsPanel.add(new JLabel("Perception: +" + stats.getPerception()));
-            statsPanel.add(new JLabel("Fortitude: +" + stats.getFortitude()));
-            statsPanel.add(new JLabel("Reflex: +" + stats.getReflex()));
-            statsPanel.add(new JLabel("Will: +" + stats.getWill()));
-            statsPanel.add(new JLabel("Speed: " + stats.getSpeed()));
+        Integer id = combatant.getDatabaseId();
+        if(id != null){
+            PF2eStatBlock stats =
+                    DatabaseManager.getPF2eStats(combatant.getDatabaseId());
+            if (stats != null) {
+                statsPanel.add(new JLabel("Level: " + stats.getLevel()));
+                statsPanel.add(new JLabel("Perception: +" + stats.getPerception()));
+                statsPanel.add(new JLabel("Fortitude: +" + stats.getFortitude()));
+                statsPanel.add(new JLabel("Reflex: +" + stats.getReflex()));
+                statsPanel.add(new JLabel("Will: +" + stats.getWill()));
+                statsPanel.add(new JLabel("Speed: " + stats.getSpeed()));
+            }
         }
-
         detailsPanel.add(basicPanel);
         detailsPanel.add(statsPanel);
         detailsPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
