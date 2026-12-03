@@ -72,6 +72,7 @@ On Windows, run:
 On macOS or Linux, run:
 
 ```bash
+chmod +x mvnw
 ./mvnw clean compile exec:java
 ```
 ## Saving Encounters
